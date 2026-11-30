@@ -1,0 +1,14 @@
+{
+  "name": "jintai-anim-video-crew",
+  "displayName": "做动画做视频 5 步工作组",
+  "version": "1.0.0",
+  "description": "提炼自 YouTube UXpnm4ty8Rg（08:54–11:33）的 Antigravity 5 步做动画与演示视频 1+4 工作组：想清楚（/grill-me+/plan）、给规矩（gemini-frontend-design+参考片拆风格）、拆开干（Orchestrator/Swarm 双轨四分工）、自己查（/browser+/goal+音轨实听）、改到满意（红圈批注+/learn+/btw）与额度护栏。",
+  "logo": "assets/logo.svg",
+  "homepage": "https://aikingtai-ctrl.github.io/jintai-anim-video-crew/",
+  "repository": "https://github.com/aikingtai-ctrl/jintai-anim-video-crew",
+  "suggestedPrompts": [
+    "启动做动画做视频 5 步工作组：先用 /grill-me 和 /plan 明确片长/风格/镜头，并把我的参考片拆成 STYLE_BIBLE.md 与 GOAL_CRITERIA.json",
+    "用 1+4 动画视频工作组按标准四轨道（分镜/画面动效/配音配乐/浏览器验收）并行制作一条代码动效或产品演示短片",
+    "调用只读验收官 av-05 用 /browser 与 /goal 逐镜截图查重影溢字，核验 ffprobe 与分离音轨实听，并用 /learn 沉淀规矩"
+  ]
+}
