@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>做动画做视频 5 步工作组 · 速查与启动台</title>
+  <title>做动画做视频 5 步工作组 · 暗色科技风节点工作台</title>
   <style>
     :root {
-      --bg-canvas: #0d131a;
-      --bg-surface: #141d28;
-      --bg-input: #0a0f15;
-      --border-line: #273547;
-      --text-primary: #f2f5f8;
-      --text-muted: #b6c4d4;
-      --accent: #f59e0b;
-      --accent-ink: #0d131a;
-      --teal: #2dd4bf;
-      --danger: #f87171;
+      --bg-canvas: #0A0F16;
+      --bg-console: #111822;
+      --bg-node: #16202E;
+      --bg-node-active: #1D293A;
+      --bg-well: #080C12;
+      --border-hairline: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --amber: #F59E0B;
+      --amber-hover: #FBBF24;
+      --amber-ink: #080C12;
+      --teal: #2DD4BF;
+      --cyan: #38BDF8;
+      --danger: #F87171;
+      --text-primary: #F2F5F8;
+      --text-secondary: #B6C4D4;
+      --text-muted: #7C8EA3;
       --font-sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-      --font-mono: "Cascadia Code", "Consolas", monospace;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -27,621 +36,1795 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      height: 100%;
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 20.5px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.5;
       font-variant-numeric: tabular-nums;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
     }
 
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(13, 19, 26, 0.96);
-      border-bottom: 1px solid var(--border-line);
-      padding: 16px 28px;
+    button, input, select {
+      font-family: inherit;
     }
 
-    .topbar-inner {
-      max-width: 1320px;
-      margin: 0 auto;
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 3px;
+    }
+
+    /* ================= TOP UTILITY HEADER ================= */
+    .topbar {
+      height: 52px;
+      width: 100%;
+      background: var(--bg-console);
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      padding: 0 14px;
+      gap: 10px;
+      white-space: nowrap;
+      position: relative;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(45, 212, 191, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 26px;
+      font-size: 14.5px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
-      margin: 0;
     }
 
-    nav.topnav {
+    .brand-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      color: var(--amber);
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 16px;
+      background: var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
       display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      min-width: 0;
     }
 
-    nav.topnav a {
+    .breadcrumb strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+      max-width: 138px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
       color: var(--text-muted);
-      text-decoration: none;
-      font-size: 20.5px;
+      font-size: 12.5px;
       font-weight: 500;
-      transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
 
-    nav.topnav a:hover,
-    nav.topnav a:focus-visible {
-      color: var(--accent);
-      outline: none;
-    }
-
-    main {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 28px 28px 64px;
-    }
-
-    section {
-      padding: 28px 0;
-      border-bottom: 1px solid var(--border-line);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    h1 {
-      font-size: 34px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
-    }
-
-    h2 {
-      font-size: 28px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      margin: 0 0 16px;
+    .mode-btn:hover {
       color: var(--text-primary);
     }
 
-    h3 {
-      font-size: 22px;
-      line-height: 1.35;
-      margin: 0 0 10px;
-      color: var(--accent);
+    .mode-btn.active {
+      background: var(--bg-node-active);
+      color: var(--amber);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.3);
     }
 
-    p {
-      margin: 0 0 14px;
-      color: var(--text-muted);
-      max-width: 65ch;
-    }
-
-    .lead-note {
-      background: var(--bg-surface);
-      border-left: 4px solid var(--teal);
-      padding: 16px 20px;
-      margin-top: 16px;
-      color: var(--text-primary);
-      max-width: none;
-    }
-
-    .install-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 20px 22px;
-      margin-top: 18px;
+    .topbar-right {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .grid-2 {
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .search-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .kbd-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-console);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--teal);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.7);
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-node);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-node-active);
+    }
+
+    .btn-amber {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--amber);
+      color: var(--amber-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-amber:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 1420px) {
+      .brand-id, .divider-v, .breadcrumb {
+        display: none;
+      }
+    }
+
+    /* ================= MAIN 3-PANE WORKBENCH ================= */
+    .workbench {
+      height: calc(100vh - 52px);
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: 236px minmax(0, 1fr) 324px;
+      overflow: hidden;
     }
 
-    .panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 22px;
+    /* ================= LEFT NAVIGATION RAIL ================= */
+    .left-rail {
+      background: var(--bg-console);
+      border-right: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .panel p {
-      max-width: none;
-      margin-bottom: 8px;
-    }
-
-    .prompt-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-line);
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-family: var(--font-mono);
-      font-size: 18.5px;
-      line-height: 1.5;
-      color: var(--text-primary);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    button.btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-      border-radius: 8px;
-      padding: 11px 20px;
-      font-family: var(--font-sans);
-      font-size: 20.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    button.btn-primary:hover {
-      background: #fbbf24;
-    }
-
-    button.btn-primary:active {
-      transform: translateY(1px);
-    }
-
-    button.btn-secondary {
-      background: transparent;
-      color: var(--teal);
-      border: 1px solid var(--teal);
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-family: var(--font-sans);
-      font-size: 20.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    button.btn-secondary:hover {
-      background: rgba(45, 212, 191, 0.12);
-    }
-
-    .copy-status {
-      color: var(--teal);
-      font-size: 20.5px;
-      min-height: 1.4em;
-    }
-
-    table.roster {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-line);
-    }
-
-    table.roster th,
-    table.roster td {
-      padding: 14px 16px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--border-line);
-      font-size: 20.5px;
-    }
-
-    table.roster th {
-      color: var(--accent);
-      font-weight: 700;
-      background: #101822;
-    }
-
-    .readonly-text {
-      color: var(--teal);
-      font-weight: 700;
-    }
-
-    .segmented {
-      display: inline-flex;
-      border: 1px solid var(--border-line);
-      border-radius: 8px;
       overflow: hidden;
-      background: var(--bg-input);
-      margin-bottom: 18px;
+      min-height: 0;
     }
 
-    .segmented label {
-      display: inline-flex;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .segmented input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .segmented span {
-      padding: 10px 18px;
-      font-size: 20.5px;
-      color: var(--text-muted);
-      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .segmented input[type="radio"]:checked + span {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .rail-scroll {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
-      margin-bottom: 18px;
     }
 
-    .field {
+    .rail-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .rail-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    .rail-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-node);
+      color: var(--text-muted);
+    }
+
+    .project-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .field label {
-      font-size: 20.5px;
+    .project-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(22, 32, 46, 0.45);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .project-item:hover {
+      background: var(--bg-node);
+      border-color: var(--border-hairline);
+    }
+
+    .project-item.active {
+      background: var(--bg-node-active);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .project-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--amber);
+    }
+
+    .project-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tag-mini {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .tag-amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+    }
+
+    .tag-teal {
+      background: rgba(45, 212, 191, 0.13);
+      color: var(--teal);
+    }
+
+    .tag-cyan {
+      background: rgba(56, 189, 248, 0.13);
+      color: var(--cyan);
+    }
+
+    .tag-muted {
+      background: var(--bg-well);
+      color: var(--text-muted);
+    }
+
+    .tag-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      font-weight: 700;
+    }
+
+    .btn-new-proj {
+      width: 100%;
+      margin-top: 4px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: rgba(8, 12, 18, 0.45);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .btn-new-proj:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .crew-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .crew-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(8, 12, 18, 0.48);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .crew-item:hover,
+    .crew-item.active {
+      background: var(--bg-node);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: var(--text-primary);
+    }
+
+    .crew-item.readonly-item {
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .crew-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .crew-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .crew-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .rail-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-well);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .doc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 7px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .doc-btn:hover {
+      background: var(--bg-node);
+      color: var(--text-primary);
+    }
+
+    .doc-btn.redline {
+      color: var(--teal);
+    }
+
+    /* ================= CENTER NODE CANVAS ================= */
+    .canvas-pane {
+      position: relative;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(17, 24, 34, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      z-index: 10;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .track-switch {
+      display: inline-flex;
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .track-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms var(--ease-out);
+    }
+
+    .track-btn.active {
+      background: var(--bg-node-active);
+      color: var(--amber);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .canvas-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .canvas-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dag-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .dag-board {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      padding: 8px 6px;
+    }
+
+    .dag-wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .wire-path {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      transition: stroke 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .wire-flow {
+      stroke-dasharray: 6 5;
+      animation: wireMove 1.4s linear infinite;
+    }
+
+    @keyframes wireMove {
+      to {
+        stroke-dashoffset: -22;
+      }
+    }
+
+    .dag-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      gap: 26px 32px;
+      align-items: stretch;
+    }
+
+    .node-card {
+      position: relative;
+      background: var(--bg-node);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 150ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+    }
+
+    .node-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .node-card.selected {
+      background: var(--bg-node-active);
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 12px 26px rgba(0, 0, 0, 0.38);
+    }
+
+    .node-card.dimmed {
+      opacity: 0.42;
+      border-style: dashed;
+    }
+
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .node-step {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .node-card.selected .node-step {
+      color: var(--amber);
+    }
+
+    .node-card[data-node="step4"] .node-step {
+      color: var(--cyan);
+    }
+
+    .node-card[data-node="step5"] .node-step {
+      color: var(--text-secondary);
+    }
+
+    .node-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .node-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .node-well {
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .node-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-well);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #D97706, var(--amber));
+      width: 72%;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3px;
+      height: 22px;
+      padding: 2px 0;
+    }
+
+    .wave-bars span {
+      flex: 1;
+      border-radius: 2px;
+      background: var(--cyan);
+      opacity: 0.78;
+    }
+
+    .port {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-canvas);
+      border: 2px solid var(--teal);
+      z-index: 4;
+    }
+
+    .port-in {
+      left: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .port-out {
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .port-top {
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .port-bottom {
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .node-card.selected .port {
+      border-color: var(--amber);
+    }
+
+    .canvas-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(17, 24, 34, 0.92);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .minimap {
+      background: rgba(17, 24, 34, 0.95);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .minimap-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .minimap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 18px);
+      gap: 4px;
+    }
+
+    .minimap-dot {
+      height: 10px;
+      border-radius: 2px;
+      background: var(--bg-node);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+
+    .minimap-dot.active {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .minimap-dot.done {
+      background: rgba(45, 212, 191, 0.45);
+      border-color: var(--teal);
+    }
+
+    /* ================= RIGHT PROPERTY INSPECTOR ================= */
+    .inspector {
+      background: var(--bg-console);
+      border-left: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .inspector-head {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .inspector-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inspector-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .inspector-node-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .inspector-agent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 150ms var(--ease-out);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-node-active);
+      color: var(--amber);
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-secondary);
       font-weight: 600;
     }
 
     .field input {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border-line);
-      background: var(--bg-input);
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-well);
       color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 20.5px;
+      font-family: var(--font-mono);
+      font-size: 13px;
     }
 
     .field input:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
+      outline: none;
+      border-color: var(--amber);
     }
 
-    ul.rules-list {
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .compute-lock {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background: rgba(22, 32, 46, 0.65);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .gate-row.redline-row {
+      background: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .code-well {
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
       margin: 0;
-      padding-left: 26px;
-      color: var(--text-muted);
     }
 
-    ul.rules-list li {
-      margin-bottom: 10px;
+    .prompt-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
 
-    @media (max-width: 900px) {
-      .grid-2,
-      .form-grid {
+    .inspector-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-well);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .btn-full {
+      width: 100%;
+      height: 36px;
+    }
+
+    .copy-feedback {
+      min-height: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--teal);
+      text-align: center;
+    }
+
+    /* ================= MODAL OVERLAYS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      background: var(--bg-console);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .rule-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-node);
+      border: 1px solid var(--border-hairline);
+      line-height: 1.55;
+    }
+
+    .rule-item strong {
+      color: var(--amber);
+    }
+
+    .palette-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-node);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .palette-item:hover {
+      border-color: var(--amber);
+      background: var(--bg-node-active);
+    }
+
+    @media (max-width: 1120px) {
+      html, body {
+        overflow: auto;
+        height: auto;
+      }
+      .topbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 14px;
+      }
+      .workbench {
+        height: auto;
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .dag-grid {
         grid-template-columns: 1fr;
       }
-      .segmented {
-        display: flex;
-        flex-wrap: wrap;
-        width: 100%;
-      }
-      .segmented label {
-        flex: 1 1 auto;
-      }
-      .segmented span {
-        width: 100%;
-        text-align: center;
-      }
-      table.roster,
-      table.roster tbody,
-      table.roster tr,
-      table.roster td {
-        display: block;
-        width: 100%;
-      }
-      table.roster thead {
+      .dag-wires, .port {
         display: none;
       }
-      table.roster tr {
-        padding: 14px 16px;
-        border-bottom: 1px solid var(--border-line);
-      }
-      table.roster td {
-        border-bottom: none;
-        padding: 4px 0;
-        overflow-wrap: anywhere;
-      }
-      table.roster td::before {
-        content: attr(data-label) "：";
-        color: var(--accent);
-        font-weight: 700;
-      }
-      header.topbar {
-        padding: 14px 18px;
-      }
-      main {
-        padding: 20px 18px 48px;
+      .canvas-hud {
+        flex-wrap: wrap;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * {
+      *, .wire-flow {
+        animation: none !important;
         transition: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <!-- TOP UTILITY BAR -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-title">做动画做视频 5 步工作组控制台</div>
-      <nav class="topnav" aria-label="页面导航">
-        <a href="#steps">五步流水线</a>
-        <a href="#roster">五人分工</a>
-        <a href="#builder">标准生成器</a>
-        <a href="#quota">额度与红线</a>
-        <a href="https://github.com/aikingtai-ctrl/jintai-anim-video-crew" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-      </nav>
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1.5" y="2" width="4.5" height="4.5" rx="1" stroke="#2DD4BF" stroke-width="1.4"/>
+            <rect x="10" y="2" width="4.5" height="4.5" rx="1" stroke="#F59E0B" stroke-width="1.4"/>
+            <rect x="5.75" y="9.5" width="4.5" height="4.5" rx="1" stroke="#38BDF8" stroke-width="1.4"/>
+            <path d="M6 4.25H10M8 6.5V9.5" stroke="#94A3B8" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <span class="brand-title">做动画做视频 5 步工作组</span>
+        <span class="brand-id">jintai-anim-video-crew</span>
+      </div>
+      <div class="divider-v" aria-hidden="true"></div>
+      <div class="breadcrumb">
+        <strong id="top-project-name">产品发布开场动画</strong>
+        <span>/</span>
+        <span>节点编排画布</span>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="radiogroup" aria-label="项目制作模式">
+      <button type="button" class="mode-btn active" data-mode="code-anim">代码动效 60fps</button>
+      <button type="button" class="mode-btn" data-mode="product-demo">产品录屏 30fps</button>
+      <button type="button" class="mode-btn" data-mode="ai-hybrid">AI 混剪 24fps</button>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="search-trigger" id="btn-open-palette" title="快速跳转节点或规则">
+        <span>检索节点</span>
+        <kbd class="kbd-pill">⌘K</kbd>
+      </button>
+      <div class="status-chip" title="本机零 GPU 推理，重负载路由至远端节点">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>远端 GPU · 0 本地推理</span>
+      </div>
+      <button type="button" class="btn-ghost" id="btn-open-install">安装插件</button>
+      <button type="button" class="btn-amber" id="btn-top-copy">▶ 复制当前指令</button>
+      <a class="btn-ghost" href="https://github.com/aikingtai-ctrl/jintai-anim-video-crew" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </header>
 
-  <main>
-    <section id="overview">
-      <h1>先想清楚、给规矩，再拆开干、自己查</h1>
-      <p>提炼自 YouTube 视频 UXpnm4ty8Rg 第 8 分 54 秒「做动画、做视频的几招」，融合 Antigravity 五步法、谷歌演示工作室四角色与专业音画验收规范。</p>
-      <div class="lead-note">
-        <strong>关键事实核验：</strong>原片 08:54 至 11:33 讲的核心不是第三方视频 MCP 列表，而是 Antigravity 原生命令协同（仅在浏览器自查环节提到 chrome-devtools MCP）。插件标识：<code>jintai-anim-video-crew</code>。
-      </div>
-      <div class="install-panel">
-        <h3>一键安装工作组插件</h3>
-        <div class="prompt-box" id="prompt-install">agy plugin install https://github.com/aikingtai-ctrl/jintai-anim-video-crew</div>
-        <div class="actions-row">
-          <button type="button" class="btn-primary" data-copy-target="prompt-install">复制安装命令</button>
-          <span class="copy-status" aria-live="polite"></span>
-        </div>
-      </div>
-    </section>
+  <!-- 3-PANE DESKTOP WORKBENCH -->
+  <div class="workbench">
+    <!-- LEFT PROJECT & CREW NAVIGATION -->
+    <aside class="left-rail" aria-label="项目与成员导航">
+      <div class="rail-scroll">
+        <section>
+          <div class="rail-section-head">
+            <span class="rail-title">项目工程</span>
+            <span class="rail-count">4</span>
+          </div>
+          <div class="project-list" id="project-list">
+            <button type="button" class="project-item active" data-proj="0">
+              <div class="project-row">
+                <span class="project-name">产品发布开场动画</span>
+                <span class="tag-mini tag-amber">60fps</span>
+              </div>
+              <span class="project-meta">代码动效 · 20s · 第 3 步并行</span>
+            </button>
+            <button type="button" class="project-item" data-proj="1">
+              <div class="project-row">
+                <span class="project-name">算力中枢片头动效</span>
+                <span class="tag-mini tag-teal">验收 9.4</span>
+              </div>
+              <span class="project-meta">代码动效 · 15s · 已通过</span>
+            </button>
+            <button type="button" class="project-item" data-proj="2">
+              <div class="project-row">
+                <span class="project-name">工作台操作录屏演示</span>
+                <span class="tag-mini tag-cyan">30fps</span>
+              </div>
+              <span class="project-meta">产品录屏 · 45s · 待审片</span>
+            </button>
+            <button type="button" class="project-item" data-proj="3">
+              <div class="project-row">
+                <span class="project-name">品牌宣传混剪短片</span>
+                <span class="tag-mini tag-muted">24fps</span>
+              </div>
+              <span class="project-meta">远端 AI 混剪 · 30s · 规划中</span>
+            </button>
+          </div>
+          <button type="button" class="btn-new-proj" id="btn-new-proj">+ 新建工作组项目</button>
+        </section>
 
-    <section id="steps">
-      <h2>五步标准化指令与一键复制</h2>
-      <div class="grid-2">
-        <article class="panel">
-          <div>
-            <h3>第 1 步 · 想清楚（/grill-me + /plan）</h3>
-            <p>拒绝一句“帮我做个片头”直接开干。先逐题对齐片长、风格、镜头与配乐，再出计划批注确认。</p>
-            <div class="prompt-box" id="prompt-step1">/grill-me /plan 我要做一条动画/演示视频，请先调用 av-01-director-orchestrator 一题一题向我确认片长、画幅、风格、镜头数和配音配乐要求，每题给推荐答案；对齐后再出执行计划并初始化项目目录。</div>
+        <section>
+          <div class="rail-section-head">
+            <span class="rail-title">1+4 成员分工</span>
+            <span class="rail-count">读写隔离</span>
           </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="prompt-step1">复制第 1 步指令</button>
-            <span class="copy-status" aria-live="polite"></span>
+          <div class="crew-list" id="crew-list">
+            <button type="button" class="crew-item" data-jump-node="step1" data-crew="av-01">
+              <span class="crew-left">
+                <span class="crew-dot" style="background: var(--teal);"></span>
+                <span class="crew-name">av-01 总控导演</span>
+              </span>
+              <span class="tag-mini tag-muted">读写</span>
+            </button>
+            <button type="button" class="crew-item" data-jump-node="step2" data-crew="av-02">
+              <span class="crew-left">
+                <span class="crew-dot" style="background: var(--teal);"></span>
+                <span class="crew-name">av-02 分镜风格</span>
+              </span>
+              <span class="tag-mini tag-muted">读写</span>
+            </button>
+            <button type="button" class="crew-item active" data-jump-node="step3a" data-crew="av-03">
+              <span class="crew-left">
+                <span class="crew-dot" style="background: var(--amber);"></span>
+                <span class="crew-name">av-03 画面动效</span>
+              </span>
+              <span class="tag-mini tag-amber">运行中</span>
+            </button>
+            <button type="button" class="crew-item" data-jump-node="step3b" data-crew="av-04">
+              <span class="crew-left">
+                <span class="crew-dot" style="background: var(--cyan);"></span>
+                <span class="crew-name">av-04 配音母带</span>
+              </span>
+              <span class="tag-mini tag-cyan">运行中</span>
+            </button>
+            <button type="button" class="crew-item readonly-item" data-jump-node="step4" data-crew="av-05">
+              <span class="crew-left">
+                <span class="crew-dot" style="background: var(--danger);"></span>
+                <span class="crew-name">av-05 逐帧验收</span>
+              </span>
+              <span class="tag-mini tag-danger">纯只读</span>
+            </button>
           </div>
-        </article>
-
-        <article class="panel">
-          <div>
-            <h3>第 2 步 · 给规矩（防 PPT + 参考片拆风格）</h3>
-            <p>先加载 gemini-frontend-design 防第一版像 PPT；有参考视频先让 av-02 拆成可执行 STYLE_BIBLE.md。</p>
-            <div class="prompt-box" id="prompt-step2">请调用 av-02-storyboard-style-agent：结合 gemini-frontend-design 规范，并把我提供的参考片拆解为 STYLE_BIBLE.md（色板、字号、缓动曲线、转场节奏）与可机检的 GOAL_CRITERIA.json，然后再编写分镜。</div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="prompt-step2">复制第 2 步指令</button>
-            <span class="copy-status" aria-live="polite"></span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div>
-            <h3>第 3 步（大活）· 拆开干（/swarm 四轨并行）</h3>
-            <p>长片或带实录+配音配乐的多轨项目，按分镜、画面、配乐、验收四组并行推进。</p>
-            <div class="prompt-box" id="prompt-step3">/swarm 请按做动画做视频 5 步工作组四并行分工执行：av-02 锁定分镜脚本，av-03 负责画面动效/远端渲染，av-04 负责配音与整轨一次生成 BGM（-14.0 LUFS），av-05 纯只读待命验收。</div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="prompt-step3">复制大活指令</button>
-            <span class="copy-status" aria-live="polite"></span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div>
-            <h3>第 3 步（小活）· 省额度单核 Orchestrator</h3>
-            <p>单镜、字卡微调或简单片头绝不开 /swarm 烧额度，由 01 号总控单核闭环交付。</p>
-            <div class="prompt-box" id="prompt-step3-solo">这是一个小规模单镜/微调任务，不要开 /swarm 浪费额度。请直接由 av-01-director-orchestrator 按既定 STYLE_BIBLE.md 单核完成修改并自查交付。</div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="prompt-step3-solo">复制小活指令</button>
-            <span class="copy-status" aria-live="polite"></span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div>
-            <h3>第 4 步 · 自己查（/browser + /goal + 逐帧听音）</h3>
-            <p>用浏览器按镜截图查字挤出框，跑 verify 校验 ffprobe，并让只读 av-05 实看抽帧、实听分离音轨。</p>
-            <div class="prompt-box" id="prompt-step4">/browser /goal 请调用只读验收官 av-05-browser-frame-qa：打开每个镜头截图检查文字是否重叠出框；运行 scripts/av_crew_ctl.py verify 校验 GOAL_CRITERIA.json 与 ffprobe；用 read_file 实看抽帧图并逐句试听分离音轨，给出分数与具体缺陷。</div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="prompt-step4">复制第 4 步指令</button>
-            <span class="copy-status" aria-live="polite"></span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div>
-            <h3>第 5 步 · 改到满意（红圈截图 + /learn + /btw）</h3>
-            <p>局部问题截图圈出精准改；同一要求说第二遍就用 /learn 记成规矩；途中查进度用 /btw 不打断。</p>
-            <div class="prompt-box" id="prompt-step5">/learn 我对这类修改已经提过第二遍，请把本次红圈截图里的修正要求沉淀进本工作组规矩与 LEARNED_RULES.md，确保下次自动照做。（查进度时单独发：/btw 目前第几镜渲染好了？不要打断主任务）</div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="prompt-step5">复制第 5 步指令</button>
-            <span class="copy-status" aria-live="polite"></span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="roster">
-      <h2>工作组 1+4 成员分工与读写隔离</h2>
-      <table class="roster">
-        <colgroup>
-          <col style="width: 26%">
-          <col style="width: 24%">
-          <col style="width: 36%">
-          <col style="width: 14%">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>成员代号</th>
-            <th>岗位职责</th>
-            <th>核心产物与挂载技能</th>
-            <th>权限边界</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="成员代号"><code>av-01-director-orchestrator</code></td>
-            <td data-label="岗位职责">01 总控导演与调度官</td>
-            <td data-label="核心产物与挂载技能">GRILL_ANSWERS.json、PLAN.md、双轨派单、/learn 沉淀</td>
-            <td data-label="权限边界">读写</td>
-          </tr>
-          <tr>
-            <td data-label="成员代号"><code>av-02-storyboard-style-agent</code></td>
-            <td data-label="岗位职责">02 分镜编剧与风格圣经官</td>
-            <td data-label="核心产物与挂载技能">STYLE_BIBLE.md、GOAL_CRITERIA.json、gemini-frontend-design、rea-video</td>
-            <td data-label="权限边界">读写</td>
-          </tr>
-          <tr>
-            <td data-label="成员代号"><code>av-03-visual-motion-builder</code></td>
-            <td data-label="岗位职责">03 画面动效与录屏施工官</td>
-            <td data-label="核心产物与挂载技能">hyperframes、remotion、threejs、openmontage、远端 GPU 渲染</td>
-            <td data-label="权限边界">读写</td>
-          </tr>
-          <tr>
-            <td data-label="成员代号"><code>av-04-voice-audio-master</code></td>
-            <td data-label="岗位职责">04 配音配乐与母带工程官</td>
-            <td data-label="核心产物与挂载技能">远端配音、ace-step 整轨 BGM、-14.0 LUFS 与分离音轨</td>
-            <td data-label="权限边界">读写</td>
-          </tr>
-          <tr>
-            <td data-label="成员代号"><code>av-05-browser-frame-qa</code></td>
-            <td data-label="岗位职责">05 浏览器自查与逐帧验收官</td>
-            <td data-label="核心产物与挂载技能">browser 逐镜截图、av_crew_ctl verify、read_file 看帧听音盲审</td>
-            <td data-label="权限边界" class="readonly-text">纯只读</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="builder">
-      <h2>第 1 步与第 4 步项目脚手架及硬标准生成器</h2>
-      <p>自定义项目参数，直接生成工程初始化命令与 <code>GOAL_CRITERIA.json</code> 硬门槛配置。</p>
-
-      <div class="segmented" role="radiogroup" aria-label="项目制作模式">
-        <label>
-          <input type="radio" name="mode" value="code-anim" checked>
-          <span>代码动效 (60fps)</span>
-        </label>
-        <label>
-          <input type="radio" name="mode" value="product-demo">
-          <span>产品录屏演示 (30fps)</span>
-        </label>
-        <label>
-          <input type="radio" name="mode" value="ai-hybrid">
-          <span>远端 AI 混剪 (24fps)</span>
-        </label>
+        </section>
       </div>
 
-      <div class="form-grid">
-        <div class="field">
-          <label for="inp-project">项目名称</label>
-          <input id="inp-project" type="text" value="产品发布开场动画">
+      <div class="rail-footer">
+        <button type="button" class="doc-btn" data-modal-doc="install">
+          <span>agy plugin install</span>
+          <span>一键安装 →</span>
+        </button>
+        <button type="button" class="doc-btn" data-modal-doc="overview">
+          <span>UXpnm4ty8Rg 事实核验</span>
+          <span>08:54 拆解</span>
+        </button>
+        <button type="button" class="doc-btn redline" data-modal-doc="quota">
+          <span>模型额度纪律与红线</span>
+          <span>4 条铁律</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER DAG NODE CANVAS -->
+    <main class="canvas-pane" aria-label="五步流水线节点画布">
+      <div class="canvas-toolbar">
+        <div class="track-switch" role="group" aria-label="双轨额度调度模式">
+          <button type="button" class="track-btn active" data-dispatch="swarm">大活 · /swarm 四轨并行</button>
+          <button type="button" class="track-btn" data-dispatch="solo">小活 · 单核 Orchestrator</button>
         </div>
-        <div class="field">
-          <label for="inp-duration">目标时长（秒）</label>
-          <input id="inp-duration" type="number" value="20" min="1" step="1">
-        </div>
-        <div class="field">
-          <label for="inp-fps">目标帧率（fps）</label>
-          <input id="inp-fps" type="number" value="60" min="12" max="120" step="1">
-        </div>
-        <div class="field">
-          <label for="inp-width">画面宽度（px）</label>
-          <input id="inp-width" type="number" value="1920" min="360" step="2">
-        </div>
-        <div class="field">
-          <label for="inp-height">画面高度（px）</label>
-          <input id="inp-height" type="number" value="1080" min="360" step="2">
-        </div>
-        <div class="field">
-          <label for="inp-lufs">目标响度（LUFS）</label>
-          <input id="inp-lufs" type="number" value="-14" max="-6" min="-24" step="0.5">
+        <span class="canvas-hint" id="canvas-hint">当前选中：第 3 步 · 画面动效轨 (av-03)</span>
+        <div class="canvas-tools">
+          <button type="button" class="btn-ghost" id="btn-reset-view">重置选区</button>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="panel">
-          <div>
-            <h3>一键初始化与验收命令行</h3>
-            <div class="prompt-box" id="out-cli"></div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-primary" data-copy-target="out-cli">复制命令行</button>
-            <span class="copy-status" aria-live="polite"></span>
-          </div>
-        </div>
+      <div class="dag-stage">
+        <div class="dag-board" id="dag-board">
+          <svg class="dag-wires" id="dag-wires" aria-hidden="true"></svg>
 
-        <div class="panel">
-          <div>
-            <h3>GOAL_CRITERIA.json 硬标准输出</h3>
-            <div class="prompt-box" id="out-json"></div>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn-secondary" data-copy-target="out-json">复制 JSON</button>
-            <span class="copy-status" aria-live="polite"></span>
+          <div class="dag-grid">
+            <!-- Col 1 Row 1: Step 1 -->
+            <button type="button" class="node-card" data-node="step1" style="grid-column: 1; grid-row: 1;">
+              <div class="node-head">
+                <span class="node-step">01 · 想清楚</span>
+                <span class="tag-mini tag-teal">已对齐</span>
+              </div>
+              <h3 class="node-title">结构化反问与立项</h3>
+              <div class="node-sub">/grill-me + /plan · av-01</div>
+              <div class="node-well">
+                <div>1. 逐题确认片长/画幅/风格</div>
+                <div>2. 初始化目录并出 PLAN.md</div>
+              </div>
+              <div class="node-tags">
+                <span class="chip">GRILL_ANSWERS.json</span>
+                <span class="chip">PLAN.md</span>
+              </div>
+              <span class="port port-bottom" data-port="s1-out"></span>
+            </button>
+
+            <!-- Col 1 Row 2: Step 2 -->
+            <button type="button" class="node-card" data-node="step2" style="grid-column: 1; grid-row: 2;">
+              <span class="port port-top" data-port="s2-in"></span>
+              <div class="node-head">
+                <span class="node-step">02 · 给规矩</span>
+                <span class="tag-mini tag-teal">已锁定</span>
+              </div>
+              <h3 class="node-title">防 PPT 与风格圣经</h3>
+              <div class="node-sub">gemini-frontend-design · av-02</div>
+              <div class="node-well">
+                <div>1. 参考片拆解 STYLE_BIBLE.md</div>
+                <div>2. 锁定可机检 GOAL_CRITERIA</div>
+              </div>
+              <div class="node-tags">
+                <span class="chip">STYLE_BIBLE.md</span>
+                <span class="chip">GOAL_CRITERIA.json</span>
+              </div>
+              <span class="port port-out" data-port="s2-out"></span>
+            </button>
+
+            <!-- Col 2 Row 1: Step 3A -->
+            <button type="button" class="node-card selected" data-node="step3a" style="grid-column: 2; grid-row: 1;">
+              <span class="port port-in" data-port="s3a-in"></span>
+              <div class="node-head">
+                <span class="node-step" id="n3a-step-label">03A · 画面动效轨</span>
+                <span class="tag-mini tag-amber" id="n3a-badge">并行 72%</span>
+              </div>
+              <h3 class="node-title" id="n3a-title">HyperFrames / Three.js</h3>
+              <div class="node-sub" id="n3a-sub">av-03 画面动效 · 远端 GPU 渲染</div>
+              <div class="node-well">
+                <div id="n3a-spec">1920×1080 · 60fps · 20s</div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+              </div>
+              <div class="node-tags">
+                <span class="chip">visuals/final.mp4</span>
+                <span class="chip">0 本地 GPU</span>
+              </div>
+              <span class="port port-out" data-port="s3a-out"></span>
+            </button>
+
+            <!-- Col 2 Row 2: Step 3B -->
+            <button type="button" class="node-card" data-node="step3b" style="grid-column: 2; grid-row: 2;">
+              <span class="port port-in" data-port="s3b-in"></span>
+              <div class="node-head">
+                <span class="node-step">03B · 配音与 BGM</span>
+                <span class="tag-mini tag-cyan" id="n3b-badge">整轨生成</span>
+              </div>
+              <h3 class="node-title">配音与整轨一次 BGM</h3>
+              <div class="node-sub">av-04 配音母带 · Sidechain Ducking</div>
+              <div class="node-well">
+                <div class="wave-bars" aria-hidden="true">
+                  <span style="height:38%"></span><span style="height:68%"></span><span style="height:92%"></span>
+                  <span style="height:54%"></span><span style="height:82%"></span><span style="height:45%"></span>
+                  <span style="height:76%"></span><span style="height:96%"></span><span style="height:60%"></span>
+                  <span style="height:35%"></span>
+                </div>
+                <div id="n3b-lufs">-14.0 LUFS · 导出分离音轨</div>
+              </div>
+              <div class="node-tags">
+                <span class="chip">ace-step 整轨</span>
+                <span class="chip">分离人声轨</span>
+              </div>
+              <span class="port port-out" data-port="s3b-out"></span>
+            </button>
+
+            <!-- Col 3 Row 1: Step 4 -->
+            <button type="button" class="node-card" data-node="step4" style="grid-column: 3; grid-row: 1;">
+              <span class="port port-in" data-port="s4-in"></span>
+              <div class="node-head">
+                <span class="node-step">04 · 自己查</span>
+                <span class="tag-mini tag-danger">纯只读</span>
+              </div>
+              <h3 class="node-title">浏览器与逐帧听音</h3>
+              <div class="node-sub">/browser + /goal · av-05 盲审</div>
+              <div class="node-well">
+                <div>1. 截图查重叠出框</div>
+                <div>2. verify ffprobe + 听音 ≥ 9.0</div>
+              </div>
+              <div class="node-tags">
+                <span class="chip">av_crew_ctl verify</span>
+                <span class="chip">read_file 实看实听</span>
+              </div>
+              <span class="port port-bottom" data-port="s4-out"></span>
+            </button>
+
+            <!-- Col 3 Row 2: Step 5 -->
+            <button type="button" class="node-card" data-node="step5" style="grid-column: 3; grid-row: 2;">
+              <span class="port port-top" data-port="s5-in"></span>
+              <div class="node-head">
+                <span class="node-step">05 · 改到满意</span>
+                <span class="tag-mini tag-muted">待命闭环</span>
+              </div>
+              <h3 class="node-title">红圈截图与规矩沉淀</h3>
+              <div class="node-sub">红圈截图 + /learn + /btw</div>
+              <div class="node-well">
+                <div>1. 第二遍纠正即 /learn 固化</div>
+                <div>2. /btw 侧边查进度不打断</div>
+              </div>
+              <div class="node-tags">
+                <span class="chip">LEARNED_RULES.md</span>
+                <span class="chip">/btw 侧栏</span>
+              </div>
+            </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section id="quota">
-      <h2>模型额度纪律与工程红线</h2>
-      <ul class="rules-list">
-        <li><strong>模型选择：</strong>日常默认使用 <code>Gemini 4 Neon (High)</code>，仅在最难架构或复杂着色器排障时切换 <code>Carbon</code>；做东西不要开低档偷懒模式。</li>
-        <li><strong>蜂群唤醒提醒：</strong><code>/swarm</code> 成员额度耗尽会暂停，即使额度刷新也不会自己恢复，必须手动发一句消息唤醒它继续。</li>
-        <li><strong>审片快捷键：</strong>在 Antigravity 内置全屏查看器中，按住 <code>空格</code> 可 2 倍速过片，遇到卡顿按 <code>,</code> / <code>.</code> 逐帧前后核对；音视频不超过 200 MB 可直接在侧栏播放。</li>
-        <li><strong>本机零 GPU 红线：</strong>一切 AI 生图、视频扩散、配音、整轨 BGM 与超分渲染走远端 GPU 节点；本机 <code>ffmpeg</code> 限单进程 <code>-threads 2</code>。</li>
-      </ul>
-    </section>
-  </main>
+      <div class="canvas-hud">
+        <div class="hud-pill">
+          <span class="pulse-dot" style="background: var(--amber); box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);"></span>
+          <span>审片快捷键：<kbd class="kbd-pill">空格</kbd> 2× 倍速 / <kbd class="kbd-pill">,</kbd> <kbd class="kbd-pill">.</kbd> 逐帧前后核对 · 音视频 ≤ 200 MB 侧栏直放</span>
+        </div>
+        <div class="minimap" aria-label="画布节点缩略导航">
+          <div class="minimap-head">
+            <span>NODE MAP</span>
+            <span style="color: var(--amber);" id="minimap-label">03A</span>
+          </div>
+          <div class="minimap-grid" id="minimap-grid">
+            <div class="minimap-dot done" data-jump-node="step1" title="第 1 步"></div>
+            <div class="minimap-dot active" data-jump-node="step3a" title="第 3 步 画面"></div>
+            <div class="minimap-dot" data-jump-node="step4" title="第 4 步 验收"></div>
+            <div class="minimap-dot done" data-jump-node="step2" title="第 2 步"></div>
+            <div class="minimap-dot" data-jump-node="step3b" title="第 3 步 声音"></div>
+            <div class="minimap-dot" data-jump-node="step5" title="第 5 步 沉淀"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PROPERTY & GOAL_CRITERIA INSPECTOR -->
+    <aside class="inspector" aria-label="节点属性与硬标准面板">
+      <div class="inspector-head">
+        <div class="inspector-top">
+          <span class="inspector-kicker">节点属性与硬门槛</span>
+          <span class="tag-mini tag-amber" id="insp-node-badge">Node 03A</span>
+        </div>
+        <h2 class="inspector-node-title" id="insp-title">第 3 步（大活）· 拆开干</h2>
+        <div class="inspector-agent-row">
+          <span id="insp-agent-id">av-03-visual-motion-builder</span>
+          <span class="tag-mini tag-muted" id="insp-perm-badge">读写</span>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="config" role="tab">参数配置</button>
+          <button type="button" class="tab-btn" data-tab="prompt" role="tab">标准指令</button>
+          <button type="button" class="tab-btn" data-tab="json" role="tab">硬门槛 JSON</button>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <!-- TAB 1: CONFIG & CLI -->
+        <div class="tab-panel active" id="tab-config">
+          <div>
+            <div class="group-label">
+              <span>工程标识与算力路由</span>
+              <span style="color: var(--teal);">GOAL_CRITERIA</span>
+            </div>
+            <div class="field" style="margin-bottom: 8px;">
+              <label for="inp-project">项目名称</label>
+              <input id="inp-project" type="text" value="产品发布开场动画">
+            </div>
+            <div class="compute-lock">
+              <strong>远端 GPU 节点 · 本机 0 推理</strong>
+              <span>日常模型：Gemini 4 Neon (High) · ffmpeg 限 -threads 2</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="group-label">
+              <span>音画硬门槛参数</span>
+              <span>tabular-nums</span>
+            </div>
+            <div class="grid-2col">
+              <div class="field">
+                <label for="inp-duration">目标时长（秒）</label>
+                <input id="inp-duration" type="number" value="20" min="1" step="1">
+              </div>
+              <div class="field">
+                <label for="inp-fps">目标帧率（fps）</label>
+                <input id="inp-fps" type="number" value="60" min="12" max="120" step="1">
+              </div>
+              <div class="field">
+                <label for="inp-width">画面宽度（px）</label>
+                <input id="inp-width" type="number" value="1920" min="360" step="2">
+              </div>
+              <div class="field">
+                <label for="inp-height">画面高度（px）</label>
+                <input id="inp-height" type="number" value="1080" min="360" step="2">
+              </div>
+            </div>
+            <div class="field" style="margin-top: 8px;">
+              <label for="inp-lufs">目标响度（LUFS）</label>
+              <input id="inp-lufs" type="number" value="-14" max="-6" min="-24" step="0.5">
+            </div>
+          </div>
+
+          <div>
+            <div class="group-label"><span>强制门禁开关</span></div>
+            <div class="gate-list">
+              <div class="gate-row">
+                <span>浏览器逐镜截图核验</span>
+                <span class="tag-mini tag-teal" id="gate-browser">已开启</span>
+              </div>
+              <div class="gate-row">
+                <span>分离音轨逐句实听</span>
+                <span class="tag-mini tag-teal">必检</span>
+              </div>
+              <div class="gate-row redline-row">
+                <span>最低验收分 ≥ 9.0（av-05 纯只读）</span>
+                <span>锁定</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="group-label">
+              <span>一键初始化与验收命令行</span>
+              <button type="button" class="doc-btn" id="btn-copy-cli" style="width:auto;padding:2px 6px;">复制</button>
+            </div>
+            <pre class="code-well" id="out-cli"></pre>
+          </div>
+        </div>
+
+        <!-- TAB 2: STANDARD PROMPT -->
+        <div class="tab-panel" id="tab-prompt">
+          <div>
+            <div class="group-label">
+              <span id="prompt-step-name">第 3 步指令说明</span>
+              <span id="prompt-mode-tag" style="color: var(--amber);">/swarm 四轨并行</span>
+            </div>
+            <p class="prompt-desc" id="prompt-desc"></p>
+          </div>
+          <div>
+            <div class="group-label"><span>可直接复制发送到 Antigravity</span></div>
+            <pre class="code-well" id="prompt-code"></pre>
+          </div>
+        </div>
+
+        <!-- TAB 3: GOAL_CRITERIA.json -->
+        <div class="tab-panel" id="tab-json">
+          <div class="group-label">
+            <span>GOAL_CRITERIA.json 实时输出</span>
+            <button type="button" class="doc-btn" id="btn-copy-json" style="width:auto;padding:2px 6px;">复制 JSON</button>
+          </div>
+          <pre class="code-well" id="out-json"></pre>
+        </div>
+      </div>
+
+      <div class="inspector-footer">
+        <button type="button" class="btn-amber btn-full" id="btn-copy-node">复制当前节点指令</button>
+        <button type="button" class="btn-ghost btn-full" id="btn-download-json">导出 GOAL_CRITERIA.json</button>
+        <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL: DOCS / INSTALL / QUOTA / COMMAND PALETTE -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">工作组说明</h2>
+        <button type="button" class="btn-ghost" id="btn-close-modal">关闭 (Esc)</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
       const MODE_PRESETS = {
-        "code-anim": { fps: 60, duration: 20, browser: true },
-        "product-demo": { fps: 30, duration: 45, browser: true },
-        "ai-hybrid": { fps: 24, duration: 30, browser: false }
+        "code-anim": { fps: 60, duration: 20, browser: true, label: "代码动效 60fps" },
+        "product-demo": { fps: 30, duration: 45, browser: true, label: "产品录屏 30fps" },
+        "ai-hybrid": { fps: 24, duration: 30, browser: false, label: "AI 混剪 24fps" }
+      };
+
+      const PROJECTS = [
+        { name: "产品发布开场动画", mode: "code-anim", duration: 20, fps: 60, width: 1920, height: 1080, lufs: -14, dispatch: "swarm", node: "step3a" },
+        { name: "算力中枢片头动效", mode: "code-anim", duration: 15, fps: 60, width: 1920, height: 1080, lufs: -14, dispatch: "solo", node: "step4" },
+        { name: "工作台操作录屏演示", mode: "product-demo", duration: 45, fps: 30, width: 1920, height: 1080, lufs: -14, dispatch: "swarm", node: "step3a" },
+        { name: "品牌宣传混剪短片", mode: "ai-hybrid", duration: 30, fps: 24, width: 1920, height: 1080, lufs: -14, dispatch: "swarm", node: "step1" }
+      ];
+
+      const NODES = {
+        step1: {
+          badge: "Node 01",
+          short: "01 · 想清楚",
+          title: "第 1 步 · 想清楚（/grill-me + /plan）",
+          agent: "av-01-director-orchestrator",
+          crewKey: "av-01",
+          perm: "读写",
+          readonly: false,
+          desc: "拒绝一句“帮我做个片头”直接开干。先逐题对齐片长、风格、镜头与配乐，再出计划批注确认。",
+          prompt: "/grill-me /plan 我要做一条动画/演示视频，请先调用 av-01-director-orchestrator 一题一题向我确认片长、画幅、风格、镜头数和配音配乐要求，每题给推荐答案；对齐后再出执行计划并初始化项目目录。"
+        },
+        step2: {
+          badge: "Node 02",
+          short: "02 · 给规矩",
+          title: "第 2 步 · 给规矩（防 PPT + 参考片拆风格）",
+          agent: "av-02-storyboard-style-agent",
+          crewKey: "av-02",
+          perm: "读写",
+          readonly: false,
+          desc: "先加载 gemini-frontend-design 防第一版像 PPT；有参考视频先让 av-02 拆成可执行 STYLE_BIBLE.md。",
+          prompt: "请调用 av-02-storyboard-style-agent：结合 gemini-frontend-design 规范，并把我提供的参考片拆解为 STYLE_BIBLE.md（色板、字号、缓动曲线、转场节奏）与可机检的 GOAL_CRITERIA.json，然后再编写分镜。"
+        },
+        step3a: {
+          badge: "Node 03A",
+          short: "03A · 画面动效轨",
+          title: "第 3 步（大活）· 拆开干（/swarm 四轨并行）",
+          agent: "av-03-visual-motion-builder",
+          crewKey: "av-03",
+          perm: "读写",
+          readonly: false,
+          desc: "长片或带实录+配音配乐的多轨项目，按分镜、画面、配乐、验收四组并行推进。",
+          prompt: "/swarm 请按做动画做视频 5 步工作组四并行分工执行：av-02 锁定分镜脚本，av-03 负责画面动效/远端渲染，av-04 负责配音与整轨一次生成 BGM（-14.0 LUFS），av-05 纯只读待命验收。",
+          soloTitle: "第 3 步（小活）· 省额度单核 Orchestrator",
+          soloAgent: "av-01-director-orchestrator",
+          soloCrewKey: "av-01",
+          soloDesc: "单镜、字卡微调或简单片头绝不开 /swarm 烧额度，由 01 号总控单核闭环交付。",
+          soloPrompt: "这是一个小规模单镜/微调任务，不要开 /swarm 浪费额度。请直接由 av-01-director-orchestrator 按既定 STYLE_BIBLE.md 单核完成修改并自查交付。"
+        },
+        step3b: {
+          badge: "Node 03B",
+          short: "03B · 配音与 BGM",
+          title: "第 3 步 · 配音与整轨一次生成 BGM",
+          agent: "av-04-voice-audio-master",
+          crewKey: "av-04",
+          perm: "读写",
+          readonly: false,
+          desc: "由 av-04 在远端完成配音与整轨一次生成 BGM（严禁逐镜碎切），做 Sidechain Ducking 混音与 -14.0 LUFS 母带并导出分离音轨。",
+          prompt: "/swarm 请按做动画做视频 5 步工作组四并行分工执行：av-02 锁定分镜脚本，av-03 负责画面动效/远端渲染，av-04 负责配音与整轨一次生成 BGM（-14.0 LUFS），av-05 纯只读待命验收。"
+        },
+        step4: {
+          badge: "Node 04",
+          short: "04 · 自己查",
+          title: "第 4 步 · 自己查（/browser + /goal + 逐帧听音）",
+          agent: "av-05-browser-frame-qa",
+          crewKey: "av-05",
+          perm: "纯只读",
+          readonly: true,
+          desc: "用浏览器按镜截图查字挤出框，跑 verify 校验 ffprobe，并让只读 av-05 实看抽帧、实听分离音轨。",
+          prompt: "/browser /goal 请调用只读验收官 av-05-browser-frame-qa：打开每个镜头截图检查文字是否重叠出框；运行 scripts/av_crew_ctl.py verify 校验 GOAL_CRITERIA.json 与 ffprobe；用 read_file 实看抽帧图并逐句试听分离音轨，给出分数与具体缺陷。"
+        },
+        step5: {
+          badge: "Node 05",
+          short: "05 · 改到满意",
+          title: "第 5 步 · 改到满意（红圈截图 + /learn + /btw）",
+          agent: "av-01-director-orchestrator",
+          crewKey: "av-01",
+          perm: "读写",
+          readonly: false,
+          desc: "局部问题截图圈出精准改；同一要求说第二遍就用 /learn 记成规矩；途中查进度用 /btw 不打断。",
+          prompt: "/learn 我对这类修改已经提过第二遍，请把本次红圈截图里的修正要求沉淀进本工作组规矩与 LEARNED_RULES.md，确保下次自动照做。（查进度时单独发：/btw 目前第几镜渲染好了？不要打断主任务）"
+        }
+      };
+
+      const state = {
+        mode: "code-anim",
+        dispatch: "swarm",
+        selectedNode: "step3a",
+        activeTab: "config"
       };
 
       const elProject = document.getElementById("inp-project");
@@ -652,28 +1835,39 @@
       const elLufs = document.getElementById("inp-lufs");
       const elOutCli = document.getElementById("out-cli");
       const elOutJson = document.getElementById("out-json");
+      const elFeedback = document.getElementById("copy-feedback");
 
-      function currentMode() {
-        const checked = document.querySelector('input[name="mode"]:checked');
-        return checked ? checked.value : "code-anim";
+      let feedbackTimer = null;
+      function showFeedback(msg) {
+        elFeedback.textContent = msg;
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => { elFeedback.textContent = ""; }, 2200);
       }
 
-      function renderOutputs() {
-        const mode = currentMode();
+      async function copyText(text, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showFeedback("已复制：" + label);
+        } catch (err) {
+          showFeedback("复制失败，请手动框选");
+        }
+      }
+
+      function buildGoalObj() {
+        const preset = MODE_PRESETS[state.mode];
         const project = (elProject.value || "未命名项目").trim();
-        const safeFolder = project.replace(/[\\/:*?"<>|]/g, "_");
-        const projPath = `./projects/${safeFolder}`;
-        const preset = MODE_PRESETS[mode];
-
-        const cliText = [
-          `python scripts/av_crew_ctl.py init --project "${project}" --dir "${projPath}" --mode ${mode}`,
-          ``,
-          `python scripts/av_crew_ctl.py verify --dir "${projPath}" --video "${projPath}/03_并行制作/visuals/final.mp4"`
-        ].join("\n");
-
-        const goalObj = {
+        return {
           project: project,
-          mode: mode,
+          mode: state.mode,
           target_fps: Number(elFps.value) || preset.fps,
           target_duration_sec: Number(elDuration.value) || preset.duration,
           duration_tolerance_sec: 2.0,
@@ -685,54 +1879,356 @@
           require_audio_ear_check: true,
           min_qa_score: 9.0
         };
+      }
 
-        elOutCli.textContent = cliText;
+      function renderOutputs() {
+        const goalObj = buildGoalObj();
+        const safeFolder = goalObj.project.replace(/[\\/:*?"<>|]/g, "_");
+        const projPath = `./projects/${safeFolder}`;
+
+        document.getElementById("top-project-name").textContent = goalObj.project;
+        document.getElementById("gate-browser").textContent = goalObj.require_browser_screenshots ? "已开启" : "按需关闭";
+        document.getElementById("n3a-spec").textContent = `${goalObj.target_width}×${goalObj.target_height} · ${goalObj.target_fps}fps · ${goalObj.target_duration_sec}s`;
+        document.getElementById("n3b-lufs").textContent = `${goalObj.target_lufs.toFixed(1)} LUFS · 导出分离音轨`;
+
+        elOutCli.textContent = [
+          `python scripts/av_crew_ctl.py init --project "${goalObj.project}" --dir "${projPath}" --mode ${state.mode}`,
+          ``,
+          `python scripts/av_crew_ctl.py verify --dir "${projPath}" --video "${projPath}/03_并行制作/visuals/final.mp4"`
+        ].join("\n");
+
         elOutJson.textContent = JSON.stringify(goalObj, null, 2);
       }
 
-      document.querySelectorAll('input[name="mode"]').forEach((radio) => {
-        radio.addEventListener("change", () => {
-          const p = MODE_PRESETS[radio.value];
-          if (p) {
-            elFps.value = String(p.fps);
-            elDuration.value = String(p.duration);
+      function getCurrentPromptInfo() {
+        const node = NODES[state.selectedNode];
+        if (state.selectedNode === "step3a" && state.dispatch === "solo") {
+          return {
+            title: node.soloTitle,
+            agent: node.soloAgent,
+            crewKey: node.soloCrewKey,
+            perm: "读写",
+            readonly: false,
+            desc: node.soloDesc,
+            prompt: node.soloPrompt,
+            modeTag: "小活 · 单核闭环"
+          };
+        }
+        return {
+          title: node.title,
+          agent: node.agent,
+          crewKey: node.crewKey,
+          perm: node.perm,
+          readonly: node.readonly,
+          desc: node.desc,
+          prompt: node.prompt,
+          modeTag: state.dispatch === "swarm" ? "/swarm 四轨并行" : "单核调度"
+        };
+      }
+
+      function renderSelection() {
+        const node = NODES[state.selectedNode];
+        const info = getCurrentPromptInfo();
+
+        document.querySelectorAll(".node-card").forEach((card) => {
+          const key = card.getAttribute("data-node");
+          card.classList.toggle("selected", key === state.selectedNode);
+          card.classList.toggle("dimmed", key === "step3b" && state.dispatch === "solo");
+        });
+
+        document.querySelectorAll(".crew-item").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-crew") === info.crewKey);
+        });
+
+        document.querySelectorAll(".minimap-dot").forEach((dot) => {
+          dot.classList.toggle("active", dot.getAttribute("data-jump-node") === state.selectedNode);
+        });
+
+        const isSolo = state.dispatch === "solo";
+        document.getElementById("n3a-step-label").textContent = isSolo ? "03 · 单核闭环" : "03A · 画面动效轨";
+        document.getElementById("n3a-badge").textContent = isSolo ? "单核省额度" : "并行 72%";
+        document.getElementById("n3a-sub").textContent = isSolo ? "av-01 总控单核 · 零 /swarm 开销" : "av-03 画面动效 · 远端 GPU 渲染";
+        document.getElementById("n3b-badge").textContent = isSolo ? "已折叠(省额度)" : "整轨生成";
+
+        document.getElementById("canvas-hint").textContent = `当前选中：${node.short} (${info.crewKey})`;
+        document.getElementById("minimap-label").textContent = node.badge.replace("Node ", "");
+
+        document.getElementById("insp-node-badge").textContent = node.badge;
+        document.getElementById("insp-title").textContent = info.title;
+        document.getElementById("insp-agent-id").textContent = info.agent;
+
+        const permBadge = document.getElementById("insp-perm-badge");
+        permBadge.textContent = info.perm;
+        permBadge.className = "tag-mini " + (info.readonly ? "tag-danger" : "tag-muted");
+
+        document.getElementById("prompt-step-name").textContent = node.short + " 指令";
+        document.getElementById("prompt-mode-tag").textContent = info.modeTag;
+        document.getElementById("prompt-desc").textContent = info.desc;
+        document.getElementById("prompt-code").textContent = info.prompt;
+
+        drawWires();
+      }
+
+      function drawWires() {
+        const board = document.getElementById("dag-board");
+        const svg = document.getElementById("dag-wires");
+        if (!board || !svg || window.innerWidth <= 1120) {
+          if (svg) svg.innerHTML = "";
+          return;
+        }
+        const rect = board.getBoundingClientRect();
+        const getPt = (portId) => {
+          const el = board.querySelector(`[data-port="${portId}"]`);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return {
+            x: r.left - rect.left + r.width / 2,
+            y: r.top - rect.top + r.height / 2
+          };
+        };
+
+        const s1Out = getPt("s1-out");
+        const s2In = getPt("s2-in");
+        const s2Out = getPt("s2-out");
+        const s3aIn = getPt("s3a-in");
+        const s3bIn = getPt("s3b-in");
+        const s3aOut = getPt("s3a-out");
+        const s3bOut = getPt("s3b-out");
+        const s4In = getPt("s4-in");
+        const s4Out = getPt("s4-out");
+        const s5In = getPt("s5-in");
+
+        if (!s1Out || !s2In || !s2Out || !s3aIn || !s3bIn || !s3aOut || !s3bOut || !s4In || !s4Out || !s5In) return;
+
+        const isSolo = state.dispatch === "solo";
+        const bezierH = (a, b) => {
+          const dx = Math.max(26, Math.abs(b.x - a.x) * 0.52);
+          return `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`;
+        };
+        const bezierV = (a, b) => {
+          const dy = Math.max(16, Math.abs(b.y - a.y) * 0.5);
+          return `M ${a.x} ${a.y} C ${a.x} ${a.y + dy}, ${b.x} ${b.y - dy}, ${b.x} ${b.y}`;
+        };
+
+        svg.innerHTML = `
+          <path class="wire-path" d="${bezierV(s1Out, s2In)}" stroke="#2DD4BF" stroke-opacity="0.85" />
+          <path class="wire-path wire-flow" d="${bezierH(s2Out, s3aIn)}" stroke="#F59E0B" />
+          <path class="wire-path ${isSolo ? "" : "wire-flow"}" d="${bezierH(s2Out, s3bIn)}" stroke="#38BDF8" stroke-opacity="${isSolo ? "0.2" : "0.85"}" />
+          <path class="wire-path" d="${bezierH(s3aOut, s4In)}" stroke="#F59E0B" stroke-opacity="0.72" />
+          <path class="wire-path" d="${bezierH(s3bOut, s4In)}" stroke="#38BDF8" stroke-opacity="${isSolo ? "0.2" : "0.65"}" />
+          <path class="wire-path" d="${bezierV(s4Out, s5In)}" stroke="#64748B" stroke-dasharray="4 4" stroke-opacity="0.75" />
+        `;
+      }
+
+      // Mode buttons
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          state.mode = mode;
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          const preset = MODE_PRESETS[mode];
+          if (preset) {
+            elFps.value = String(preset.fps);
+            elDuration.value = String(preset.duration);
           }
           renderOutputs();
         });
       });
 
+      // Dispatch mode buttons
+      document.querySelectorAll(".track-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.dispatch = btn.getAttribute("data-dispatch");
+          document.querySelectorAll(".track-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderSelection();
+        });
+      });
+
+      // Project selection
+      document.querySelectorAll(".project-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-proj"));
+          const proj = PROJECTS[idx];
+          if (!proj) return;
+          document.querySelectorAll(".project-item").forEach((b) => b.classList.toggle("active", b === btn));
+          elProject.value = proj.name;
+          elDuration.value = String(proj.duration);
+          elFps.value = String(proj.fps);
+          elWidth.value = String(proj.width);
+          elHeight.value = String(proj.height);
+          elLufs.value = String(proj.lufs);
+          state.mode = proj.mode;
+          state.dispatch = proj.dispatch;
+          state.selectedNode = proj.node;
+
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-mode") === proj.mode));
+          document.querySelectorAll(".track-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-dispatch") === proj.dispatch));
+
+          renderOutputs();
+          renderSelection();
+        });
+      });
+
+      // New project shortcut
+      document.getElementById("btn-new-proj").addEventListener("click", () => {
+        elProject.value = "新动画演示项目";
+        state.selectedNode = "step1";
+        switchTab("config");
+        renderOutputs();
+        renderSelection();
+        elProject.focus();
+        elProject.select();
+      });
+
+      // Node & Crew & Minimap clicks
+      document.querySelectorAll(".node-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.selectedNode = card.getAttribute("data-node");
+          renderSelection();
+        });
+      });
+
+      document.querySelectorAll("[data-jump-node]").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.selectedNode = el.getAttribute("data-jump-node");
+          renderSelection();
+        });
+      });
+
+      document.getElementById("btn-reset-view").addEventListener("click", () => {
+        state.dispatch = "swarm";
+        state.selectedNode = "step3a";
+        document.querySelectorAll(".track-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-dispatch") === "swarm"));
+        renderSelection();
+        showFeedback("已重置到第 3 步并行视图");
+      });
+
+      // Inspector tabs
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.toggle("active", t.getAttribute("data-tab") === tabName));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
+      }
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      // Live form updates
       [elProject, elDuration, elFps, elWidth, elHeight, elLufs].forEach((inp) => {
         inp.addEventListener("input", renderOutputs);
       });
 
-      document.querySelectorAll("button[data-copy-target]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const targetId = btn.getAttribute("data-copy-target");
-          const src = document.getElementById(targetId);
-          const status = btn.parentElement.querySelector(".copy-status");
-          if (!src) return;
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(src.textContent);
-            } else {
-              const ta = document.createElement("textarea");
-              ta.value = src.textContent;
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand("copy");
-              document.body.removeChild(ta);
-            }
-            if (status) {
-              status.textContent = "已复制到剪贴板";
-              setTimeout(() => { status.textContent = ""; }, 2000);
-            }
-          } catch (err) {
-            if (status) status.textContent = "复制失败，请手动框选";
-          }
-        });
+      // Copy & download actions
+      document.getElementById("btn-top-copy").addEventListener("click", () => {
+        const info = getCurrentPromptInfo();
+        copyText(info.prompt, info.title);
+      });
+      document.getElementById("btn-copy-node").addEventListener("click", () => {
+        const info = getCurrentPromptInfo();
+        copyText(info.prompt, info.title);
+      });
+      document.getElementById("btn-copy-cli").addEventListener("click", () => {
+        copyText(elOutCli.textContent, "CLI 命令");
+      });
+      document.getElementById("btn-copy-json").addEventListener("click", () => {
+        copyText(elOutJson.textContent, "GOAL_CRITERIA.json");
+      });
+      document.getElementById("btn-download-json").addEventListener("click", () => {
+        const blob = new Blob([elOutJson.textContent + "\n"], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "GOAL_CRITERIA.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showFeedback("已导出 GOAL_CRITERIA.json");
       });
 
+      // Modal system
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+
+      function openModal(kind) {
+        if (kind === "install") {
+          modalTitle.textContent = "一键安装工作组插件 (jintai-anim-video-crew)";
+          modalBody.innerHTML = `
+            <p style="margin:0;">在 Antigravity 终端执行以下命令即可安装或同步本工作组插件：</p>
+            <pre class="code-well" id="modal-install-cmd">agy plugin install https://github.com/aikingtai-ctrl/jintai-anim-video-crew</pre>
+            <button type="button" class="btn-amber" id="modal-copy-install">复制安装命令</button>
+          `;
+          document.getElementById("modal-copy-install").addEventListener("click", () => {
+            copyText("agy plugin install https://github.com/aikingtai-ctrl/jintai-anim-video-crew", "插件安装命令");
+          });
+        } else if (kind === "overview") {
+          modalTitle.textContent = "原片 08:54 拆解与关键事实核验";
+          modalBody.innerHTML = `
+            <div class="rule-item"><strong>工作流来源：</strong>提炼自 YouTube 视频 UXpnm4ty8Rg 第 8 分 54 秒「做动画、做视频的几招」，融合 Antigravity 五步法、谷歌演示工作室四角色与专业音画验收规范。</div>
+            <div class="rule-item"><strong>关键事实核验：</strong>原片 08:54 至 11:33 讲的核心不是第三方视频 MCP 列表，而是 Antigravity 原生命令协同（仅在浏览器自查环节提到 <code>chrome-devtools</code> MCP）。插件标识：<code>jintai-anim-video-crew</code>。</div>
+          `;
+        } else if (kind === "quota") {
+          modalTitle.textContent = "模型额度纪律与工程红线";
+          modalBody.innerHTML = `
+            <div class="rule-item"><strong>模型选择：</strong>日常默认使用 <code>Gemini 4 Neon (High)</code>，仅在最难架构或复杂着色器排障时切换 <code>Carbon</code>；做东西不要开低档偷懒模式。</div>
+            <div class="rule-item"><strong>蜂群唤醒提醒：</strong><code>/swarm</code> 成员额度耗尽会暂停，即使额度刷新也不会自己恢复，必须手动发一句消息唤醒它继续。</div>
+            <div class="rule-item"><strong>审片快捷键：</strong>在 Antigravity 内置全屏查看器中，按住 <code>空格</code> 可 2 倍速过片，遇到卡顿按 <code>,</code> / <code>.</code> 逐帧前后核对；音视频不超过 200 MB 可直接在侧栏播放。</div>
+            <div class="rule-item"><strong>本机零 GPU 红线：</strong>一切 AI 生图、视频扩散、配音、整轨 BGM 与超分渲染走远端 GPU 节点；本机 <code>ffmpeg</code> 限单进程 <code>-threads 2</code>。</div>
+          `;
+        } else if (kind === "palette") {
+          modalTitle.textContent = "⌘K 快速跳转工作流节点与规则";
+          modalBody.innerHTML = Object.entries(NODES).map(([key, n]) => `
+            <button type="button" class="palette-item" data-pal-node="${key}">
+              <span><strong>${n.short}</strong> — ${n.title}</span>
+              <span class="tag-mini ${n.readonly ? "tag-danger" : "tag-muted"}">${n.crewKey} · ${n.perm}</span>
+            </button>
+          `).join("");
+          modalBody.querySelectorAll("[data-pal-node]").forEach((item) => {
+            item.addEventListener("click", () => {
+              state.selectedNode = item.getAttribute("data-pal-node");
+              switchTab("prompt");
+              renderSelection();
+              closeModal();
+            });
+          });
+        }
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("btn-open-install").addEventListener("click", () => openModal("install"));
+      document.getElementById("btn-open-palette").addEventListener("click", () => openModal("palette"));
+      document.querySelectorAll("[data-modal-doc]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.getAttribute("data-modal-doc")));
+      });
+      document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openModal("palette");
+        } else if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      // Responsive wire redraw
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => requestAnimationFrame(drawWires));
+        ro.observe(document.getElementById("dag-board"));
+      }
+      window.addEventListener("resize", () => requestAnimationFrame(drawWires));
+
       renderOutputs();
+      renderSelection();
+      requestAnimationFrame(drawWires);
     })();
   </script>
 </body>
